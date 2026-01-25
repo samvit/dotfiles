@@ -1,18 +1,10 @@
 # ==============================================================================
-# Zsh Configuration
+# Custom Aliases and Functions
 # ==============================================================================
+# Sourced from ~/.zshrc after oh-my-zsh loads
 
 # ------------------------------------------------------------------------------
-# OH-MY-ZSH
-# ------------------------------------------------------------------------------
-
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
-plugins=(git)
-source $ZSH/oh-my-zsh.sh
-
-# ------------------------------------------------------------------------------
-# PATH
+# ENVIRONMENT
 # ------------------------------------------------------------------------------
 
 export PATH=/Users/samvit/builds/bin:$PATH
@@ -21,28 +13,6 @@ export PATH=/Users/samvit/builds/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-
-# Windsurf
-export PATH="/Users/samvit/.codeium/windsurf/bin:$PATH"
-
-# pipx
-export PATH="$PATH:/Users/samvit/.local/bin"
-
-# pnpm
-export PNPM_HOME="/Users/samvit/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-
-# bun
-[ -s "/Users/samvit/.bun/_bun" ] && source "/Users/samvit/.bun/_bun"
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# ------------------------------------------------------------------------------
-# ENVIRONMENT
-# ------------------------------------------------------------------------------
 
 export CLICOLOR=1
 export LSCOLORS=Gxfxcxdxbxegedabagacad
@@ -129,8 +99,8 @@ alias cl='claude --dangerously-skip-permissions'
 alias ph='phantom'
 alias surf="/Applications/Windsurf.app/Contents/MacOS/Electron"
 
-alias eb="vim ~/.zshrc"
-alias sb="source ~/.zshrc"
+alias eb="vim ~/.dotfiles/zshrc"
+alias sb="source ~/.dotfiles/zshrc"
 alias ev="vim ~/.vim/vimrc"
 alias es="vim ~/.dotfiles/mac_setup_script.sh"
 

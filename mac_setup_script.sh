@@ -52,6 +52,7 @@ brew install --cask java
 brew install --cask kaleidoscope
 brew install --cask magicprefs # Map 3-finger-click -> Command+left_click, 4-finger-click -> Command+w
 brew install --cask macvim
+brew install --cask font-jetbrains-mono-nerd-font  # Nerd Font for nvim icons
 brew install --cask ngrok
 brew install --cask raycast
 brew install --cask rdm
