@@ -9,6 +9,21 @@
 
 export PATH=/Users/samvit/builds/bin:$PATH
 
+# ------------------------------------------------------------------------------
+# MODERN CLI TOOLS
+# ------------------------------------------------------------------------------
+
+# fzf - fuzzy finder (Ctrl+R for history, Ctrl+T for files)
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh 2>/dev/null) || true
+
+# zoxide - smart directory jumping (use 'z' to jump to frecent directories)
+# keeps regular 'cd' with your ls-after-cd behavior, adds 'z' for smart jumps
+eval "$(zoxide init zsh)"
+
+# zsh-autosuggestions - fish-like suggestions as you type
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null || true
+
 # nvm (lazy-loaded for fast shell startup)
 export NVM_DIR="$HOME/.nvm"
 nvm() {
@@ -26,15 +41,21 @@ export LSCOLORS=Gxfxcxdxbxegedabagacad
 export HISTSIZE=20000
 
 # ------------------------------------------------------------------------------
-# ALIASES - LS & FILES
+# ALIASES - LS & FILES (using eza + bat)
 # ------------------------------------------------------------------------------
 
-alias ls='ls -G'
-alias ll='ls -alhF'
-alias la='ls -A'
-alias l='ls -CF'
-alias lr='ls -R | grep ":$" | sed -e '\''s/:$//'\'' -e '\''s/[^-][^\/]*\//--/g'\'' -e '\''s/^/   /'\'' -e '\''s/-/|/'\'''
+# eza - modern ls with git integration
+alias ls='eza --color=always --group-directories-first'
+alias ll='eza -alh --git --group-directories-first'
+alias la='eza -a --group-directories-first'
+alias l='eza -F --group-directories-first'
+alias lt='eza --tree --level=2'
+alias lr='eza --tree'
 alias ducks='du -cks *|sort -rn|head -11'
+
+# bat - modern cat with syntax highlighting
+alias cat='bat --paging=never'
+alias catp='bat'  # with pager
 
 alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto'

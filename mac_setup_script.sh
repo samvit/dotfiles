@@ -86,6 +86,12 @@ brew install --cask zed
 # brew utilities
 brew install ack
 brew install age # encryption
+
+# Modern CLI tools
+brew install bat                 # better cat with syntax highlighting
+brew install eza                 # better ls with git integration
+brew install zoxide              # smart cd with frecency
+brew install zsh-autosuggestions # fish-like suggestions
 brew install ammonite-repl # Scala repl
 brew install axel
 brew install bison
