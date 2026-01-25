@@ -9,10 +9,17 @@
 
 export PATH=/Users/samvit/builds/bin:$PATH
 
-# nvm
+# nvm (lazy-loaded for fast shell startup)
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+nvm() {
+  unset -f nvm node npm npx
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+  nvm "$@"
+}
+node() { nvm use default &>/dev/null; command node "$@"; }
+npm() { nvm use default &>/dev/null; command npm "$@"; }
+npx() { nvm use default &>/dev/null; command npx "$@"; }
 
 export CLICOLOR=1
 export LSCOLORS=Gxfxcxdxbxegedabagacad
