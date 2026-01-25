@@ -1,13 +1,20 @@
-#Installation:
+# Dotfiles
 
-#    git clone git://github.com/samvit/dotfiles.git ~/.dotfiles/
+## Installation
 
-#Create symlinks:
+    git clone git://github.com/samvit/dotfiles.git ~/.dotfiles/
+
+## Create symlinks
+
+    # Zsh (macOS default since Catalina)
+    ln -s ~/.dotfiles/zshrc ~/.zshrc
+
+    # Bash (if needed)
     ln -s ~/.dotfiles/bash_profile ~/.bash_profile
     ln -s ~/.dotfiles/bash_ps ~/.bash_ps
-    ln -s ~/.dotfiles/emacs ~/.emacs
-    # ln -s ~/.dotfiles/ubuntu_bashrc ~/.bashrc
     ln -s ~/.dotfiles/osx_bashrc ~/.bashrc
-    ln -s ~/.dotfiles/tmux.conf ~/.tmux.conf
-    ln -s ~/.dotfiles/ackrc ~/.ackrc
 
+    # Other
+    ln -s ~/.dotfiles/tmux.conf ~/.tmux.conf
+    ln -s ~/.dotfiles/emacs ~/.emacs
+    ln -s ~/.dotfiles/ackrc ~/.ackrc
