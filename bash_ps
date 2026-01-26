@@ -33,8 +33,8 @@ function prompt_command {
   }
   offset=35
 
-  # Account for error indicator [✗]─ when present (adds 5 chars)
-  [[ $exit_status -ne 0 ]] && offset=$((offset + 5))
+  # Account for error indicator [✗]─ when present (adds 4 chars)
+  [[ $exit_status -ne 0 ]] && offset=$((offset + 4))
 
   fillsize=$((${COLUMNS}-offset-$(pwd_dir_length)-$(git_branch_length)))
     fill=""

@@ -23,8 +23,8 @@ function precmd() {
   local git_len=${#git_info}
   local offset=38
 
-  # Account for error indicator [✗]─ when present (adds 5 chars)
-  [[ $PROMPT_EXIT_STATUS -ne 0 ]] && offset=$((offset + 5))
+  # Account for error indicator [✗]─ when present (adds 4 chars)
+  [[ $PROMPT_EXIT_STATUS -ne 0 ]] && offset=$((offset + 4))
 
   local fillsize=$((COLUMNS - offset - pwd_len - git_len))
 
