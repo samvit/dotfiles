@@ -276,3 +276,10 @@ function myip {
   res=$(curl -s checkip.dyndns.org | grep -Eo '[0-9\.]+')
   echo "$res"
 }
+
+# ------------------------------------------------------------------------------
+# PROMPT
+# ------------------------------------------------------------------------------
+
+# Custom prompt (translated from bash_ps)
+source ~/.dotfiles/zsh_ps

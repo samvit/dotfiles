@@ -15,12 +15,16 @@ function git_branch {
   git branch --no-color 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/' | sed 's/ //g'
 }
 
-PS1=$lines_color"\n\342\224\214\342\224\200\$([[ \$? != 0 ]] && echo \""$pink"[\[\033[0;31m\]\342\234\227"$pink"]"$lines_color"\342\224\200\")[$(if [[ ${EUID} == 0 ]]; then echo '\[\033[0;31m\]\h'; else echo '\[\033[0;33m\]\u\[\033[0;37m\]'"$lines_color"'@\[\033[0;96m\]\h'; fi)"$lines_color"]\342\224\200["$pink"\w"$lines_color"] "$purple'$(git_branch)'" "$lines_color'$fill> \t \n'""$light_green"\342\224\224\342\224\200\342\224\200\342\225\274 "$command_style
+PS1=$lines_color"\n\342\224\214\342\224\200\$([[ \$PROMPT_EXIT_STATUS != 0 ]] && echo \""$pink"[\[\033[0;31m\]\342\234\227"$pink"]"$lines_color"\342\224\200\")[$(if [[ ${EUID} == 0 ]]; then echo '\[\033[0;31m\]\h'; else echo '\[\033[0;33m\]\u\[\033[0;37m\]'"$lines_color"'@\[\033[0;96m\]\h'; fi)"$lines_color"]\342\224\200["$pink"\w"$lines_color"] "$purple'$(git_branch)'" "$lines_color'$fill> \t \n'""$light_green"\342\224\224\342\224\200\342\224\200\342\225\274 "$command_style
 
 # # this is invoked every time before a command is executed
 trap 'echo -ne "\033[00m"' DEBUG
 # 
 function prompt_command {
+  # Capture exit status FIRST before any other commands
+  PROMPT_EXIT_STATUS=$?
+  local exit_status=$PROMPT_EXIT_STATUS
+
   pwd_dir_length() {
     echo -n ${PWD/~} | wc -c
   }
@@ -28,6 +32,10 @@ function prompt_command {
     echo -n $(git_branch) | wc -c
   }
   offset=35
+
+  # Account for error indicator [✗]─ when present (adds 5 chars)
+  [[ $exit_status -ne 0 ]] && offset=$((offset + 5))
+
   fillsize=$((${COLUMNS}-offset-$(pwd_dir_length)-$(git_branch_length)))
     fill=""
     while [ $fillsize -gt "0" ]

@@ -1,0 +1,54 @@
+# Zsh prompt - translated from bash_ps
+# Box-drawing frame with git branch, fill line, timestamp
+
+setopt PROMPT_SUBST
+
+# Git branch
+function prompt_git_branch() {
+  git branch --no-color 2>/dev/null | sed -n 's/^\* //p'
+}
+
+# Error indicator (called from prompt, uses PROMPT_EXIT_STATUS set by precmd)
+function prompt_error_indicator() {
+  [[ $PROMPT_EXIT_STATUS -ne 0 ]] && echo '%F{red}%B[%F{red}✗%F{red}%B]%F{green}%B─'
+}
+
+# Calculate fill line before each prompt
+function precmd() {
+  # Capture exit status FIRST before any other commands
+  PROMPT_EXIT_STATUS=$?
+
+  local pwd_len=${#${(%):-%~}}
+  local git_info=$(prompt_git_branch)
+  local git_len=${#git_info}
+  local offset=38
+
+  # Account for error indicator [✗]─ when present (adds 5 chars)
+  [[ $PROMPT_EXIT_STATUS -ne 0 ]] && offset=$((offset + 5))
+
+  local fillsize=$((COLUMNS - offset - pwd_len - git_len))
+
+  FILL=""
+  while ((fillsize > 0)); do
+    FILL="-${FILL}"
+    ((fillsize--))
+  done
+}
+
+# Build the prompt (wrapped in function to use local vars)
+function _setup_prompt() {
+  # Colors
+  local lg='%F{green}%B'      # light green (bold)
+  local pk='%F{red}%B'        # pink (bold red)
+  local yl='%F{yellow}'       # yellow
+  local cy='%F{cyan}'         # cyan
+  local pr='%F{magenta}'      # purple
+  local rs='%f%b'             # reset
+
+  # User@host
+  local uh=$yl'%n'$lg'@'$cy'%m'
+
+  # Two-line prompt with box drawing
+  PROMPT=$'\n'$lg'┌─$(prompt_error_indicator)['$uh$lg']─['$pk'%~'$lg'] '$pr'$(prompt_git_branch) '$lg'${FILL} %T'$'\n'$lg'└──╼ '$rs
+}
+_setup_prompt
