@@ -44,7 +44,19 @@ export HISTSIZE=20000
 # ALIASES - LS & FILES (using eza + bat)
 # ------------------------------------------------------------------------------
 
-# eza - modern ls with git integration
+# eza - modern ls with git integration. eza (<= 0.23.5) takes its path list
+# from stdin whenever stdin is not a terminal and no path argument is given
+# (eza#1923 later made --stdin explicit) — under a shell whose stdin never
+# closes (agent harnesses) that blocks forever. A listing's subject is its
+# path arguments or the cwd, never stdin, so name the cwd when no path is
+# given. Any argument not starting with "-" counts as a path.
+function eza () {
+  if [[ -n ${(M)@:#[^-]*} ]]; then
+    command eza "$@"
+  else
+    command eza "$@" .
+  fi
+}
 alias ls='eza --color=always --group-directories-first'
 alias ll='eza -alh --git --group-directories-first'
 alias la='eza -a --group-directories-first'
@@ -148,9 +160,12 @@ alias old_decrypt="openssl des3 -d -salt"
 # FUNCTIONS
 # ------------------------------------------------------------------------------
 
-# Run ls whenever I cd somewhere
+# Run ls whenever I cd somewhere at a terminal; scripts and agents get plain
+# cd (the listing is for human eyes, and it must not decide cd's exit status)
 function cd () {
-  builtin cd "$@" && ls;
+  builtin cd "$@" || return
+  [[ -t 1 ]] && ls
+  return 0
 }
 
 # Repeating alerts every N minutes (default 5)
